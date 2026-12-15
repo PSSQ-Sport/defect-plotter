@@ -84,7 +84,7 @@ dialog::backdrop{background:#0008}
   <div id="map"></div>
   <aside>
     <div class="tools">
-      <div class="drop" id="drop" tabindex="0" role="button"><b>Add photos</b><br>Drop timestamped photos here, or click to choose. GPS, date and time are read from each photo.</div>
+      <div class="drop" id="drop" tabindex="0" role="button"><b>Add photos</b><br>Drop timestamped photos here, or click to choose. The coordinates printed on each photo are read and plotted.</div>
       <input type="file" id="fPhotos" accept="image/*" multiple hidden>
       <div class="row">
         <input id="q" placeholder="Search defects" type="search">
@@ -229,7 +229,7 @@ async function makeThumb(f,max){try{const i=await fileToImg(f);const s=Math.min(
 async function addFiles(files){
   files=files.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp|tiff?)$/i.test(f.name));
   if(!files.length)return toast('Those files are not photos.');
-  let ok=0,noGps=0;
+  let ok=0,noGps=0,fromText=0,ocrFail=false;
   for(const [i,f] of files.entries()){
     toast(`Reading photo ${i+1} of ${files.length}…`,60000);
     let ex={};
@@ -244,11 +244,16 @@ async function addFiles(files){
       alt:Number.isFinite(ex.GPSAltitude)?Math.round(ex.GPSAltitude*10)/10:null,
       date:ymd(when),time:hms(when),file:f.name,camera:[ex.Make,ex.Model].filter(Boolean).join(' '),
       dateSrc:ex.DateTimeOriginal||ex.CreateDate?'photo':'file',thumb,added:Date.now()};
-    if(!hasPos(d))noGps++;else ok++;
+    toast(`Reading the coordinates printed on photo ${i+1} of ${files.length}…`,120000);
+    try{const r=await ocrStamp(f,thumb,hasPos(d));
+      if(r.lat!=null){d.gpsLat=d.lat;d.gpsLng=d.lng;d.lat=+r.lat.toFixed(7);d.lng=+r.lng.toFixed(7);d.locSrc='text'}
+      if(d.dateSrc!=='photo'){if(r.date){d.date=r.date;d.dateSrc='text'}if(r.time)d.time=r.time}
+      if(r.addr&&!d.loc)d.loc=r.addr}catch(e){ocrFail=true}
+    if(!hasPos(d))noGps++;else if(d.locSrc==='text')fromText++;else ok++;
     D.push(d);await put(d);
   }
   render(true);
-  toast(`Added ${files.length} photo${files.length>1?'s':''}. ${ok} placed from GPS${noGps?`, ${noGps} need a location (open them to read the text on the photo or click the map)`:''}.`,7000);
+  toast(`Added ${files.length} photo${files.length>1?'s':''}: ${fromText} placed from the coordinates printed on the photo, ${ok} from the photo's GPS data${noGps?`, ${noGps} with no location found${ocrFail?' (the text reader could not load)':''}. Open those and use Place on map`:''}.`,9000);
   if(files.length===1)openEdit(D[D.length-1].uid);
 }
 
@@ -259,7 +264,7 @@ function openEdit(uid){
   const d=D.find(x=>x.uid===uid);if(!d)return;editing=uid;
   F.forEach(k=>$('d'+k).value=d[K[k]]??'');
   $('dImg').src=d.thumb||'';$('dImg').style.display=d.thumb?'block':'none';
-  $('dMeta').textContent=[d.file,d.camera,d.alt!=null?`Altitude ${d.alt} m`:'',d.dateSrc==='file'?'No date inside the photo, so the file date was used':''].filter(Boolean).join(' · ');
+  $('dMeta').textContent=[d.file,d.camera,d.alt!=null?`Altitude ${d.alt} m`:'',d.locSrc==='text'?'Location read from the coordinates printed on the photo':(hasPos(d)?'Location from the photo GPS data':''),d.dateSrc==='file'?'No date inside the photo, so the file date was used':''].filter(Boolean).join(' · ');
   $('ocrOut').textContent='';
   $('bGmap').href=hasPos(d)?gmaps(d):'#';$('bGmap').style.visibility=hasPos(d)?'visible':'hidden';
   $('bOcr').style.display=d.thumb?'':'none';
@@ -307,22 +312,39 @@ function parseStamp(txt){
   if(m=/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp]\.?[Mm])?/.exec(t)){let h=+m[1];if(m[4]){const pm=/p/i.test(m[4]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}out.time=`${pad(h)}:${m[2]}:${m[3]||'00'}`}
   return out;
 }
-let tess=null;
+let tess=null,worker=null;
+const stampAddr=txt=>txt.split('\n').map(x=>x.trim()).filter(x=>x.length>12&&(x.match(/[a-z]/gi)||[]).length/x.replace(/\s/g,'').length>0.7&&(x.match(/[a-z]{4,}/gi)||[]).length>=2&&!/lat|long|gmt|utc|\d{1,2}:\d{2}|\d+\.\d{4}/i.test(x)).map(x=>{x=x.replace(/^.*?(?=[A-Za-z]{3})/,'');const w=x.split(' ');while(w.length&&!/[A-Za-z]{3}|\d{3}/.test(w[w.length-1]))w.pop();return w.join(' ').replace(/[^\w)]+$/,'')}).slice(0,2).join(', ').slice(0,140);
+async function getWorker(){if(worker)return worker;const T=await loadTess();worker=await T.createWorker('eng');return worker}
+function prep(img,y0,y1,maxW){const sw=img.naturalWidth,sh=img.naturalHeight,cy=Math.round(sh*y0),ch=Math.round(sh*(y1-y0));
+  const sc=Math.min(2,maxW/sw);const c=document.createElement('canvas');c.width=Math.round(sw*sc);c.height=Math.round(ch*sc);
+  const x=c.getContext('2d');x.drawImage(img,0,cy,sw,ch,0,0,c.width,c.height);
+  const im=x.getImageData(0,0,c.width,c.height),a=im.data;let sum=0;
+  for(let i=0;i<a.length;i+=4){const g=0.299*a[i]+0.587*a[i+1]+0.114*a[i+2];a[i]=a[i+1]=a[i+2]=g;sum+=g}
+  if(sum/(a.length/4)<128)for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=255-a[i]}
+  x.putImageData(im,0,0);return c}
+async function ocrStamp(file,thumb,quick){
+  const w=await getWorker();let img;
+  try{img=await fileToImg(file)}catch(e){if(!thumb)throw e;img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=thumb})}
+  let all='',best={};
+  for(const [y0,y1] of quick?[[0.55,1],[0,0.45]]:[[0.55,1],[0,0.45],[0,1]]){
+    const r=await w.recognize(prep(img,y0,y1,2400));const t=r.data.text||'';all+='\n'+t;const p=parseStamp(t);
+    if(p.lat!=null){best=p;best.addr=stampAddr(t);break}
+    if(!best.date&&p.date)best.date=p.date;if(!best.time&&p.time)best.time=p.time;
+  }
+  if(best.lat==null){const p=parseStamp(all);if(p.lat!=null)Object.assign(best,p)}
+  best.text=all;return best;
+}
 const loadTess=()=>tess||(tess=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=()=>{tess=null;rej()};document.head.appendChild(s)}));
 $('bOcr').onclick=async()=>{
   const d=D.find(x=>x.uid===editing);if(!d||!d.thumb)return;
-  const out=$('ocrOut');out.textContent='Loading the text reader (first time takes a moment)…';
-  try{
-    const T=await loadTess();
-    const r=await T.recognize(d.thumb,'eng',{logger:m=>{if(m.status==='recognizing text')out.textContent=`Reading text… ${Math.round(m.progress*100)}%`}});
-    const txt=r.data.text||'';const p=parseStamp(txt);
-    const got=[];
+  const out=$('ocrOut');out.textContent='Reading the text printed on the photo…';
+  try{const p=await ocrStamp(null,d.thumb);const got=[];
     if(p.lat!=null){$('dLat').value=p.lat.toFixed(7);$('dLng').value=p.lng.toFixed(7);got.push('coordinates')}
     if(p.date){$('dDate').value=p.date;got.push('date')}
     if(p.time){$('dTime').value=p.time;got.push('time')}
-    const addr=txt.split('\n').map(s=>s.trim()).filter(s=>s.length>12&&/[a-z]{3}/i.test(s)&&!/lat|long|gmt|utc|\d{1,2}:\d{2}/i.test(s)).slice(0,2).join(', ');
-    if(addr&&!$('dLoc').value){$('dLoc').value=addr.slice(0,140);got.push('address')}
-    out.textContent=got.length?`Filled ${got.join(', ')} from the photo. Check them, then Save. Text read: "${txt.replace(/\s+/g,' ').trim().slice(0,220)}"`:`Could not find coordinates in the text. Text read: "${txt.replace(/\s+/g,' ').trim().slice(0,220)}". Use Place on map instead.`;
+    if(p.addr&&!$('dLoc').value){$('dLoc').value=p.addr;got.push('address')}
+    const txt=(p.text||'').replace(/\s+/g,' ').trim().slice(0,220);
+    out.textContent=got.length?`Filled ${got.join(', ')} from the photo. Check them, then Save. Text read: "${txt}"`:`Could not find coordinates in the text. Text read: "${txt}". Use Place on map instead.`;
   }catch(e){out.textContent='The text reader could not load. Check your internet connection, or use Place on map.'}
 };
 
