@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Defect plotter</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzAwNDYzYyIvPgo8cGF0aCBkPSJNMCA4NCBMMTI4IDYwIE0wIDEwNCBMMTI4IDg0IE00MCAwIEw1OCAxMjggTTg4IDAgTDk2IDEyOCIgc3Ryb2tlPSIjZTZmNWM4IiBzdHJva2Utb3BhY2l0eT0iLjE4IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTY0IDE4Yy0xNy43IDAtMzIgMTQtMzIgMzEuNEMzMiA3MyA2NCAxMDggNjQgMTA4czMyLTM1IDMyLTU4LjZDOTYgMzIgODEuNyAxOCA2NCAxOHoiIGZpbGw9IiNmZjZmNTkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxjaXJjbGUgY3g9IjY0IiBjeT0iNDkiIHI9IjE3IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik01OCAzNyBMNjQgNDUgTDU4IDUwIEw2OCA1NiBMNjMgNjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDYzYyIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG8xTVRCaVltSXdNQzFtTUdOa0xUUmlNVEl0WW1FM01DMHdZVEppWVdOaFpUZGpaVGNBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUVlblgxTXdrODQ0VVpkYUZsQnhSTndBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG95WXpRd1pUQXlaQzFtT0RkbUxUUXlaall0WVRVMk5DMDFZMkptWkdObU1UUTBNMk5zY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm8vSWh4SXNjOXJqOTltRXZnVFlGSUF3QUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnc0kvWVdBb0xSa1ZUczNwU1k0NGVHN0JtZmZENjg3NmxvUUJjekMvQjJTT2tabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUhBSG1KVzk1UFRqSUZ0VE1WRUtMQXNBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJT3VlbjRwaEc5UmpOd0U0ZXZidmRQN1c4TFlRTDBtVWtIWExyZXFpa3NvZ1pHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUUtiWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPalV4TUdKaVlqQXdMV1l3WTJRdE5HSXhNaTFpWVRjd0xUQmhNbUpoWTJGbE4yTmxOeTlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPalZtTWpkbVptSmlMVEJpWkRBdE5EUXhZaTFoTlRSakxXTTBZVE5oWVdWaVlUZzFNWEpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQ3dqOWhZQ2d0R1JWT3plbEpqamg0YnNHWjk4UHJ6dnFXaEFGek1MOEhaSTZKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ1hTUWxQelNCdG81MTJUN2tUQUltT2I5eDFHT3pTN3dWcmRzN3V5VHdBRmlpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnUHBTYUxxQmlIV0NIRVN3TVhaK2l2ZkNONm84S0lqdmE3UGxrb0Q3dnZrWjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUVBlNzJmS2RMVEVzZnpKaW8vek5kNm04RFErTGdSL0tpNWxJMkkwbFN2K1Z2ck01dzBYT1NuZHN1WFBFcDFQVVhuVm9oTitBeVdwdEtGWktmY29TaG00PTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#10201c,#e9f2ee);--mute:light-dark(#5a6b66,#9fb2ab);--line:light-dark(#dce5e1,#26342f);--card:light-dark(#f5f8f7,#16211d);--brand:#00463c;--lime:#e6f5c8;--coral:#ff6f59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;height:100vh;display:flex;flex-direction:column}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.05}
+header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+header h1{font-size:24px}
+header .sub{color:var(--lime);font-size:13px}
+header .sp{flex:1}
+button,.btn{font:600 14px Inter,sans-serif;border:0;border-radius:8px;padding:0 14px;min-height:40px;cursor:pointer;background:var(--lime);color:var(--brand);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+header button.ghost{border-color:#ffffff55;color:#fff}
+button.danger{background:var(--coral);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:0}
+#map{min-height:300px;background:var(--card)}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tools{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1 1 120px}
+input,select,textarea{font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute);cursor:pointer}
+.drop.on{border-color:var(--coral);background:var(--card)}
+.drop b{color:var(--ink)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.stats b{font:700 20px "Inter Tight",sans-serif;color:var(--ink);display:block}
+#list{overflow-y:auto;flex:1}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover,.item.sel{background:var(--card)}
+.item img,.item .noimg{width:64px;height:64px;object-fit:cover;border-radius:6px;background:var(--card);display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.item .t{font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item .m{font-size:13px;color:var(--mute)}
+.pill{font-size:12px;font-weight:600;border-radius:99px;padding:1px 8px;color:#fff}
+.warn{color:var(--coral);font-weight:600}
+.sev-Low{background:#2e8b57}.sev-Medium{background:#d99a00}.sev-High{background:#e8590c}.sev-Critical{background:#c1121f}
+.empty{padding:24px;color:var(--mute);text-align:center}
+dialog{border:0;border-radius:14px;padding:0;width:min(760px,96vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px}
+.dlg img{width:100%;border-radius:8px;max-height:420px;object-fit:contain;background:var(--card)}
+.dlg label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.form{display:grid;gap:8px;align-content:start}
+.foot{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);justify-content:flex-end}
+.foot .sp{flex:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 16px;border-radius:10px;z-index:9999;max-width:90vw;display:none}
+.pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 4px #0008}
+.pin.sel{outline:3px solid var(--coral)}
+.leaflet-popup-content{margin:10px;font:13px/1.4 Inter,sans-serif}
+.pop img{width:240px;max-width:100%;border-radius:6px;display:block;margin-bottom:6px}
+.pop b{font-size:14px}
+.placing #map{cursor:crosshair}
+.banner{background:var(--coral);color:#fff;padding:8px 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.placing .banner{display:flex}
+.note{font-size:12px;color:var(--mute)}
+@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:55vh auto}aside{border-left:0;border-top:1px solid var(--line)}#list{max-height:none}body{height:auto}.dlg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzAwNDYzYyIvPgo8cGF0aCBkPSJNMCA4NCBMMTI4IDYwIE0wIDEwNCBMMTI4IDg0IE00MCAwIEw1OCAxMjggTTg4IDAgTDk2IDEyOCIgc3Ryb2tlPSIjZTZmNWM4IiBzdHJva2Utb3BhY2l0eT0iLjE4IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTY0IDE4Yy0xNy43IDAtMzIgMTQtMzIgMzEuNEMzMiA3MyA2NCAxMDggNjQgMTA4czMyLTM1IDMyLTU4LjZDOTYgMzIgODEuNyAxOCA2NCAxOHoiIGZpbGw9IiNmZjZmNTkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxjaXJjbGUgY3g9IjY0IiBjeT0iNDkiIHI9IjE3IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik01OCAzNyBMNjQgNDUgTDU4IDUwIEw2OCA1NiBMNjMgNjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDYzYyIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG8xTVRCaVltSXdNQzFtTUdOa0xUUmlNVEl0WW1FM01DMHdZVEppWVdOaFpUZGpaVGNBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUVlblgxTXdrODQ0VVpkYUZsQnhSTndBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG95WXpRd1pUQXlaQzFtT0RkbUxUUXlaall0WVRVMk5DMDFZMkptWkdObU1UUTBNMk5zY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm8vSWh4SXNjOXJqOTltRXZnVFlGSUF3QUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnc0kvWVdBb0xSa1ZUczNwU1k0NGVHN0JtZmZENjg3NmxvUUJjekMvQjJTT2tabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YUhBSG1KVzk1UFRqSUZ0VE1WRUtMQXNBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJT3VlbjRwaEc5UmpOd0U0ZXZidmRQN1c4TFlRTDBtVWtIWExyZXFpa3NvZ1pHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUUtiWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPalV4TUdKaVlqQXdMV1l3WTJRdE5HSXhNaTFpWVRjd0xUQmhNbUpoWTJGbE4yTmxOeTlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPalZtTWpkbVptSmlMVEJpWkRBdE5EUXhZaTFoTlRSakxXTTBZVE5oWVdWaVlUZzFNWEpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQ3dqOWhZQ2d0R1JWT3plbEpqamg0YnNHWjk4UHJ6dnFXaEFGek1MOEhaSTZKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ1hTUWxQelNCdG81MTJUN2tUQUltT2I5eDFHT3pTN3dWcmRzN3V5VHdBRmlpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnUHBTYUxxQmlIV0NIRVN3TVhaK2l2ZkNONm84S0lqdmE3UGxrb0Q3dnZrWjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUVBlNzJmS2RMVEVzZnpKaW8vek5kNm04RFErTGdSL0tpNWxJMkkwbFN2K1Z2ck01dzBYT1NuZHN1WFBFcDFQVVhuVm9oTitBeVdwdEtGWktmY29TaG00PTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==" alt="" width="44" height="44" style="border-radius:10px">
+  <div><h1>Defect plotter</h1><div class="sub">Drop site photos, and each defect lands on the map where it was taken</div></div>
+  <span class="sp"></span>
+  <button class="ghost" id="bKml" title="For Google My Maps and Google Earth">Export KML</button>
+  <button class="ghost" id="bKmz" title="Google Earth, with photos inside">Export KMZ + photos</button>
+  <button class="ghost" id="bCsv">Export Excel (CSV)</button>
+  <button class="ghost" id="bBak">Backup</button>
+  <button class="ghost" id="bRes">Restore</button>
+  <input type="file" id="fRes" accept=".json" hidden>
+</header>
+<div class="banner"><span id="placeMsg">Click on the map where this defect is.</span><button class="ghost" id="bCancelPlace" style="color:#fff;border-color:#fff8">Cancel</button></div>
+<main>
+  <div id="map"></div>
+  <aside>
+    <div class="tools">
+      <div class="drop" id="drop" tabindex="0" role="button"><b>Add photos</b><br>Drop timestamped photos here, or click to choose. GPS, date and time are read from each photo.</div>
+      <input type="file" id="fPhotos" accept="image/*" multiple hidden>
+      <div class="row">
+        <input id="q" placeholder="Search defects" type="search">
+        <select id="fSev"><option value="">All severities</option></select>
+        <select id="fSta"><option value="">All statuses</option></select>
+      </div>
+      <div class="row">
+        <label class="note" style="display:grid">From<input type="date" id="fFrom"></label>
+        <label class="note" style="display:grid">To<input type="date" id="fTo"></label>
+        <select id="base" style="align-self:end"><option value="osm">Street map</option><option value="sat">Satellite</option></select>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div id="list"></div>
+  </aside>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="frm">
+    <div class="dlg">
+      <div>
+        <img id="dImg" alt="Defect photo">
+        <p class="note" id="dMeta"></p>
+        <div class="row">
+          <button type="button" class="ghost" id="bOcr" title="Reads coordinates and time printed on the photo">Read text on photo</button>
+          <button type="button" class="ghost" id="bPlace">Place on map</button>
+        </div>
+        <p class="note" id="ocrOut"></p>
+      </div>
+      <div class="form">
+        <div class="row"><label>Defect ID<input id="dId"></label><label>Type<select id="dType"></select></label></div>
+        <div class="row"><label>Severity<select id="dSev"></select></label><label>Status<select id="dSta"></select></label></div>
+        <label>Location or chainage<input id="dLoc" placeholder="e.g. Block B, 2nd floor, grid C4"></label>
+        <label>Description<textarea id="dDesc" placeholder="What is wrong, size, cause"></textarea></label>
+        <label>Recommended action<input id="dAct"></label>
+        <div class="row"><label>Latitude<input id="dLat" inputmode="decimal"></label><label>Longitude<input id="dLng" inputmode="decimal"></label></div>
+        <div class="row"><label>Date<input id="dDate" type="date"></label><label>Time<input id="dTime" type="time" step="1"></label></div>
+        <label>Reported by<input id="dBy"></label>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="danger" id="bDel">Delete</button>
+      <a class="btn" id="bGmap" target="_blank" rel="noopener">Open in Google Maps</a>
+      <span class="sp"></span>
+      <button type="button" class="ghost" id="bClose">Cancel</button>
+      <button type="submit" id="bSave">Save</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const TYPES=['Crack','Pothole','Spalling','Leak / seepage','Corrosion','Damaged fitting','Drainage','Settlement','Paint / finish','Electrical','Safety hazard','Other'];
+const SEVS=['Low','Medium','High','Critical'];
+const SEVC={Low:'#2e8b57',Medium:'#d99a00',High:'#e8590c',Critical:'#c1121f'};
+const STAS=['Open','In progress','Closed'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${esc(x)}</option>`).join('');
+$('dType').innerHTML=opts(TYPES);$('dSev').innerHTML=opts(SEVS);$('dSta').innerHTML=opts(STAS);
+$('fSev').innerHTML=opts(SEVS,'All severities');$('fSta').innerHTML=opts(STAS,'All statuses');
+const toast=(m,ms=3500)=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',ms)};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hms=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+
+/* ---------- storage (IndexedDB) ---------- */
+let db=null;
+const dbOpen=()=>new Promise(res=>{try{const r=indexedDB.open('defect-plotter',1);r.onupgradeneeded=()=>r.result.createObjectStore('d',{keyPath:'uid'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const tx=(mode,fn)=>new Promise(res=>{if(!db)return res(null);const t=db.transaction('d',mode);const s=t.objectStore('d');const r=fn(s);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>res(null)});
+const put=d=>tx('readwrite',s=>s.put(d));
+const del=uid=>tx('readwrite',s=>s.delete(uid));
+const all=()=>tx('readonly',s=>s.getAll());
+
+let D=[];let sel=null;let editing=null;let placing=null;
+
+/* ---------- map ---------- */
+const map=L.map('map',{zoomControl:true}).setView([20,0],2);
+const layers={
+  osm:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}),
+  sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery &copy; Esri'})
+};
+let base='osm';
+try{base=localStorage.getItem('dp-base')||'osm'}catch(e){}
+layers[base].addTo(map);$('base').value=base;
+$('base').onchange=e=>{map.removeLayer(layers[base]);base=e.target.value;layers[base].addTo(map);try{localStorage.setItem('dp-base',base)}catch(e){}};
+const group=L.featureGroup().addTo(map);
+const pinIcon=(d)=>L.divIcon({className:'',html:`<div class="pin${sel===d.uid?' sel':''}" style="background:${SEVC[d.sev]||'#555'}"></div>`,iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-22]});
+const gmaps=d=>`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}`;
+const popup=d=>`<div class="pop">${d.thumb?`<img src="${d.thumb}" alt="">`:''}<b>${esc(d.id)} · ${esc(d.type)}</b><br>
+<span class="pill sev-${esc(d.sev)}">${esc(d.sev)}</span> ${esc(d.sta)}<br>
+${d.loc?esc(d.loc)+'<br>':''}${d.desc?esc(d.desc)+'<br>':''}
+${esc(d.date)} ${esc(d.time)}<br>${(+d.lat).toFixed(6)}, ${(+d.lng).toFixed(6)}<br>
+<a href="${gmaps(d)}" target="_blank" rel="noopener">Open in Google Maps</a> · <a href="#" data-edit="${esc(d.uid)}">Edit</a></div>`;
+map.on('popupopen',e=>{const a=e.popup.getElement().querySelector('[data-edit]');if(a)a.onclick=ev=>{ev.preventDefault();openEdit(a.dataset.edit)}});
+map.on('click',e=>{if(!placing)return;const d=D.find(x=>x.uid===placing);stopPlace();if(!d)return;d.lat=+e.latlng.lat.toFixed(7);d.lng=+e.latlng.lng.toFixed(7);put(d);render();openEdit(d.uid)});
+
+/* ---------- filters + render ---------- */
+const hasPos=d=>Number.isFinite(+d.lat)&&Number.isFinite(+d.lng)&&d.lat!==''&&d.lng!==''&&d.lat!==null;
+const filtered=()=>{const q=$('q').value.toLowerCase().trim(),s=$('fSev').value,st=$('fSta').value,f=$('fFrom').value,t=$('fTo').value;
+  return D.filter(d=>(!s||d.sev===s)&&(!st||d.sta===st)&&(!f||d.date>=f)&&(!t||d.date<=t)&&(!q||[d.id,d.type,d.loc,d.desc,d.by,d.act,d.file].join(' ').toLowerCase().includes(q)))};
+let fitOnce=false;
+function render(fit){
+  const F=filtered();
+  group.clearLayers();
+  F.filter(hasPos).forEach(d=>{const m=L.marker([d.lat,d.lng],{icon:pinIcon(d),title:d.id}).bindPopup(popup(d),{maxWidth:280});m.uid=d.uid;m.on('click',()=>{sel=d.uid;highlight()});group.addLayer(m)});
+  const noPos=D.filter(d=>!hasPos(d)).length;
+  const c=k=>F.filter(d=>d.sev===k).length;
+  $('stats').innerHTML=`<span><b>${F.length}</b>shown</span><span><b>${F.filter(d=>d.sta!=='Closed').length}</b>open</span>${SEVS.map(k=>`<span><b style="color:${SEVC[k]}">${c(k)}</b>${k}</span>`).join('')}${noPos?`<span class="warn"><b>${noPos}</b>need location</span>`:''}`;
+  $('list').innerHTML=F.length?F.map(d=>`<div class="item${sel===d.uid?' sel':''}" data-u="${esc(d.uid)}">
+    ${d.thumb?`<img src="${d.thumb}" alt="" loading="lazy">`:'<div class="noimg">No preview</div>'}
+    <div><div class="t">${esc(d.id)} · ${esc(d.type)} <span class="pill sev-${esc(d.sev)}">${esc(d.sev)}</span></div>
+    <div class="m">${esc(d.date)} ${esc(d.time)} · ${esc(d.sta)}${d.loc?' · '+esc(d.loc):''}</div>
+    <div class="m">${hasPos(d)?`${(+d.lat).toFixed(5)}, ${(+d.lng).toFixed(5)}`:'<span class="warn">No GPS in photo. Open to read the text on it or place it on the map.</span>'}</div></div></div>`).join('')
+    :`<div class="empty">${D.length?'No defects match the filters.':'No defects yet. Add your timestamped site photos above.'}</div>`;
+  if((fit||!fitOnce)&&group.getLayers().length){map.fitBounds(group.getBounds(),{padding:[40,40],maxZoom:18});fitOnce=true}
+}
+function highlight(){document.querySelectorAll('.item').forEach(e=>e.classList.toggle('sel',e.dataset.u===sel));group.eachLayer(m=>{const d=D.find(x=>x.uid===m.uid);if(d)m.setIcon(pinIcon(d))})}
+$('list').onclick=e=>{const it=e.target.closest('.item');if(!it)return;const d=D.find(x=>x.uid===it.dataset.u);sel=d.uid;highlight();
+  if(hasPos(d)){map.setView([d.lat,d.lng],Math.max(map.getZoom(),18));group.eachLayer(m=>{if(m.uid===d.uid)m.openPopup()})}else openEdit(d.uid)};
+['q','fSev','fSta','fFrom','fTo'].forEach(id=>$(id).addEventListener('input',()=>render(true)));
+
+/* ---------- photo import ---------- */
+const drop=$('drop');
+drop.onclick=()=>$('fPhotos').click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('fPhotos').click()}};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};
+drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');addFiles([...e.dataTransfer.files])};
+$('fPhotos').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+document.body.ondragover=e=>e.preventDefault();
+document.body.ondrop=e=>{e.preventDefault();if(e.target!==drop)addFiles([...e.dataTransfer.files])};
+
+const nextId=()=>{let n=0;D.forEach(d=>{const m=/(\d+)$/.exec(d.id||'');if(m)n=Math.max(n,+m[1])});return 'D-'+String(n+1).padStart(3,'0')};
+const fileToImg=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f);const i=new Image();i.onload=()=>{res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej()};i.src=u});
+async function makeThumb(f,max){try{const i=await fileToImg(f);const s=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);return c.toDataURL('image/jpeg',0.82)}catch(e){return ''}}
+
+async function addFiles(files){
+  files=files.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp|tiff?)$/i.test(f.name));
+  if(!files.length)return toast('Those files are not photos.');
+  let ok=0,noGps=0;
+  for(const [i,f] of files.entries()){
+    toast(`Reading photo ${i+1} of ${files.length}…`,60000);
+    let ex={};
+    try{ex=await exifr.parse(f,{gps:true,tiff:true,exif:true,xmp:true,iptc:true})||{}}catch(e){}
+    let lat=ex.latitude,lng=ex.longitude;
+    const dt=ex.DateTimeOriginal||ex.CreateDate||ex.ModifyDate||(f.lastModified?new Date(f.lastModified):new Date());
+    const when=dt instanceof Date&&!isNaN(dt)?dt:new Date();
+    const thumb=await makeThumb(f,1280);
+    const d={uid:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),id:nextId(),type:'Crack',sev:'Medium',sta:'Open',
+      loc:'',desc:ex.ImageDescription&&String(ex.ImageDescription).trim()||'',act:'',by:ex.Artist||'',
+      lat:Number.isFinite(lat)?+lat.toFixed(7):null,lng:Number.isFinite(lng)?+lng.toFixed(7):null,
+      alt:Number.isFinite(ex.GPSAltitude)?Math.round(ex.GPSAltitude*10)/10:null,
+      date:ymd(when),time:hms(when),file:f.name,camera:[ex.Make,ex.Model].filter(Boolean).join(' '),
+      dateSrc:ex.DateTimeOriginal||ex.CreateDate?'photo':'file',thumb,added:Date.now()};
+    if(!hasPos(d))noGps++;else ok++;
+    D.push(d);await put(d);
+  }
+  render(true);
+  toast(`Added ${files.length} photo${files.length>1?'s':''}. ${ok} placed from GPS${noGps?`, ${noGps} need a location (open them to read the text on the photo or click the map)`:''}.`,7000);
+  if(files.length===1)openEdit(D[D.length-1].uid);
+}
+
+/* ---------- edit dialog ---------- */
+const F=['Id','Type','Sev','Sta','Loc','Desc','Act','Lat','Lng','Date','Time','By'];
+const K={Id:'id',Type:'type',Sev:'sev',Sta:'sta',Loc:'loc',Desc:'desc',Act:'act',Lat:'lat',Lng:'lng',Date:'date',Time:'time',By:'by'};
+function openEdit(uid){
+  const d=D.find(x=>x.uid===uid);if(!d)return;editing=uid;
+  F.forEach(k=>$('d'+k).value=d[K[k]]??'');
+  $('dImg').src=d.thumb||'';$('dImg').style.display=d.thumb?'block':'none';
+  $('dMeta').textContent=[d.file,d.camera,d.alt!=null?`Altitude ${d.alt} m`:'',d.dateSrc==='file'?'No date inside the photo, so the file date was used':''].filter(Boolean).join(' · ');
+  $('ocrOut').textContent='';
+  $('bGmap').href=hasPos(d)?gmaps(d):'#';$('bGmap').style.visibility=hasPos(d)?'visible':'hidden';
+  $('bOcr').style.display=d.thumb?'':'none';
+  try{map.closePopup()}catch(e){}
+  $('dlg').showModal();
+}
+$('bClose').onclick=()=>$('dlg').close();
+$('frm').onsubmit=e=>{e.preventDefault();const d=D.find(x=>x.uid===editing);if(!d)return;
+  F.forEach(k=>d[K[k]]=$('d'+k).value.trim());
+  const la=parseFloat(d.lat),ln=parseFloat(d.lng);
+  if(d.lat!==''||d.lng!==''){if(!(Math.abs(la)<=90&&Math.abs(ln)<=180))return toast('Latitude must be between -90 and 90, longitude between -180 and 180.')}
+  d.lat=Number.isFinite(la)?la:null;d.lng=Number.isFinite(ln)?ln:null;
+  put(d);$('dlg').close();render();toast(`${d.id} saved.`)};
+let lastDel=null;
+$('bDel').onclick=()=>{const d=D.find(x=>x.uid===editing);if(!d)return;D=D.filter(x=>x!==d);del(d.uid);lastDel=d;$('dlg').close();render();
+  const t=$('toast');t.innerHTML=`${esc(d.id)} deleted. <button class="ghost" id="bUndo" style="color:#fff;min-height:32px;margin-left:8px">Undo</button>`;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',8000);
+  $('bUndo').onclick=()=>{if(!lastDel)return;D.push(lastDel);put(lastDel);lastDel=null;render();t.style.display='none'}};
+$('bPlace').onclick=()=>{placing=editing;$('dlg').close();document.body.classList.add('placing');$('placeMsg').textContent=`Click on the map where ${$('dId').value} is.`};
+const stopPlace=()=>{placing=null;document.body.classList.remove('placing')};
+$('bCancelPlace').onclick=stopPlace;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&placing)stopPlace()});
+
+/* ---------- OCR of the text stamped on the photo ---------- */
+function dmsToDec(deg,min,sec,h){let v=+deg+(+min||0)/60+(+sec||0)/3600;if(/[SWsw]/.test(h||''))v=-v;return v}
+function parseStamp(txt){
+  const t=txt.replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/º|°|˚/g,'°').replace(/\s+/g,' ');
+  const out={};let m;
+  // Lat 12.345678 Long 76.123456  /  Latitude: ..., Longitude: ...
+  m=/lat[a-z]*\.?\s*[:=]?\s*(-?\d{1,2}[.,]\d{3,})\s*°?\s*([NS])?/i.exec(t);
+  const m2=/lo?ng?[a-z]*\.?\s*[:=]?\s*(-?\d{1,3}[.,]\d{3,})\s*°?\s*([EW])?/i.exec(t);
+  if(m&&m2){out.lat=parseFloat(m[1].replace(',','.'))*(m[2]&&/S/i.test(m[2])?-1:1);out.lng=parseFloat(m2[1].replace(',','.'))*(m2[2]&&/W/i.test(m2[2])?-1:1)}
+  // 12.345678°N 76.123456°E
+  if(out.lat==null&&(m=/(\d{1,2}\.\d{3,})\s*°?\s*([NS])[ ,;]+(\d{1,3}\.\d{3,})\s*°?\s*([EW])/i.exec(t))){out.lat=dmsToDec(m[1],0,0,m[2]);out.lng=dmsToDec(m[3],0,0,m[4])}
+  // DMS 12°20'44.4"N 76°7'24.4"E
+  if(out.lat==null&&(m=/(\d{1,2})\s*°\s*(\d{1,2})\s*'\s*([\d.]+)\s*"?\s*([NS])[ ,;]+(\d{1,3})\s*°\s*(\d{1,2})\s*'\s*([\d.]+)\s*"?\s*([EW])/i.exec(t))){out.lat=dmsToDec(m[1],m[2],m[3],m[4]);out.lng=dmsToDec(m[5],m[6],m[7],m[8])}
+  // plain pair 12.345678, 76.123456
+  if(out.lat==null&&(m=/(-?\d{1,2}\.\d{4,})\s*[, ]\s*(-?\d{1,3}\.\d{4,})/.exec(t))){out.lat=+m[1];out.lng=+m[2]}
+  if(out.lat!=null&&!(Math.abs(out.lat)<=90&&Math.abs(out.lng)<=180)){delete out.lat;delete out.lng}
+  // dates: 15/12/2026, 15-12-2026, 2026-12-15, 15 Dec 2026, Dec 15, 2026
+  const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  if(m=/(20\d\d)[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(t))out.date=`${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+  else if(m=/(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d\d)/.exec(t)){let a=+m[1],b=+m[2];if(b>12&&a<=12)[a,b]=[b,a];out.date=`${m[3]}-${pad(b)}-${pad(a)}`}
+  else if(m=/(\d{1,2})(?:st|nd|rd|th)?[ -]([A-Za-z]{3})[a-z]*[ ,-]+(20\d\d)/.exec(t)){if(MON[m[2].toLowerCase()])out.date=`${m[3]}-${pad(MON[m[2].toLowerCase()])}-${pad(m[1])}`}
+  else if(m=/([A-Za-z]{3})[a-z]* (\d{1,2}),? (20\d\d)/.exec(t)){if(MON[m[1].toLowerCase()])out.date=`${m[3]}-${pad(MON[m[1].toLowerCase()])}-${pad(m[2])}`}
+  if(m=/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp]\.?[Mm])?/.exec(t)){let h=+m[1];if(m[4]){const pm=/p/i.test(m[4]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}out.time=`${pad(h)}:${m[2]}:${m[3]||'00'}`}
+  return out;
+}
+let tess=null;
+const loadTess=()=>tess||(tess=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=()=>{tess=null;rej()};document.head.appendChild(s)}));
+$('bOcr').onclick=async()=>{
+  const d=D.find(x=>x.uid===editing);if(!d||!d.thumb)return;
+  const out=$('ocrOut');out.textContent='Loading the text reader (first time takes a moment)…';
+  try{
+    const T=await loadTess();
+    const r=await T.recognize(d.thumb,'eng',{logger:m=>{if(m.status==='recognizing text')out.textContent=`Reading text… ${Math.round(m.progress*100)}%`}});
+    const txt=r.data.text||'';const p=parseStamp(txt);
+    const got=[];
+    if(p.lat!=null){$('dLat').value=p.lat.toFixed(7);$('dLng').value=p.lng.toFixed(7);got.push('coordinates')}
+    if(p.date){$('dDate').value=p.date;got.push('date')}
+    if(p.time){$('dTime').value=p.time;got.push('time')}
+    const addr=txt.split('\n').map(s=>s.trim()).filter(s=>s.length>12&&/[a-z]{3}/i.test(s)&&!/lat|long|gmt|utc|\d{1,2}:\d{2}/i.test(s)).slice(0,2).join(', ');
+    if(addr&&!$('dLoc').value){$('dLoc').value=addr.slice(0,140);got.push('address')}
+    out.textContent=got.length?`Filled ${got.join(', ')} from the photo. Check them, then Save. Text read: "${txt.replace(/\s+/g,' ').trim().slice(0,220)}"`:`Could not find coordinates in the text. Text read: "${txt.replace(/\s+/g,' ').trim().slice(0,220)}". Use Place on map instead.`;
+  }catch(e){out.textContent='The text reader could not load. Check your internet connection, or use Place on map.'}
+};
+
+/* ---------- exports ---------- */
+const stamp=()=>{const n=new Date();return `${ymd(n)}_${pad(n.getHours())}${pad(n.getMinutes())}`};
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+const xml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const KCOL={Low:'ff578b2e',Medium:'ff009ad9',High:'ff0c59e8',Critical:'ff1f12c1'};
+function kml(list,imgFor){
+  const styles=SEVS.map(s=>`<Style id="s${s}"><IconStyle><color>${KCOL[s]}</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>`).join('');
+  const pm=list.filter(hasPos).map(d=>`<Placemark><name>${xml(d.id+' '+d.type)}</name><styleUrl>#s${xml(d.sev)}</styleUrl>
+<description><![CDATA[${imgFor(d)?`<img src="${imgFor(d)}" width="400"><br>`:''}<b>${esc(d.type)}</b> · ${esc(d.sev)} · ${esc(d.sta)}<br>${esc(d.loc)}<br>${esc(d.desc)}<br>Action: ${esc(d.act)}<br>${esc(d.date)} ${esc(d.time)}<br>Reported by: ${esc(d.by)}<br>${d.lat}, ${d.lng}]]></description>
+<TimeStamp><when>${xml(d.date)}T${xml(d.time||'00:00:00')}</when></TimeStamp>
+<ExtendedData>${[['Defect ID',d.id],['Type',d.type],['Severity',d.sev],['Status',d.sta],['Location',d.loc],['Description',d.desc],['Action',d.act],['Date',d.date],['Time',d.time],['Reported by',d.by],['Photo',d.file]].map(([k,v])=>`<Data name="${xml(k)}"><value>${xml(v)}</value></Data>`).join('')}</ExtendedData>
+<Point><coordinates>${d.lng},${d.lat},0</coordinates></Point></Placemark>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Defects ${stamp()}</name>${styles}\n${pm}\n</Document></kml>`;
+}
+const needSome=l=>{if(!l.filter(hasPos).length){toast('No defects with a location to export.');return false}return true};
+$('bKml').onclick=()=>{const l=filtered();if(!needSome(l))return;download(`defects_${stamp()}.kml`,new Blob([kml(l,()=>'')],{type:'application/vnd.google-earth.kml+xml'}));toast('KML saved. In Google My Maps choose Import and pick this file.',6000)};
+$('bKmz').onclick=async()=>{const l=filtered();if(!needSome(l))return;const z=new JSZip();const names={};
+  l.filter(hasPos).forEach(d=>{if(d.thumb){const n=`files/${d.id.replace(/[^\w-]/g,'_')}_${d.uid.slice(0,6)}.jpg`;names[d.uid]=n;z.file(n,d.thumb.split(',')[1],{base64:true})}});
+  z.file('doc.kml',kml(l,d=>names[d.uid]||''));
+  download(`defects_${stamp()}.kmz`,await z.generateAsync({type:'blob',mimeType:'application/vnd.google-earth.kmz'}));toast('KMZ saved. Open it in Google Earth to see each photo in its pin.',6000)};
+$('bCsv').onclick=()=>{const l=filtered();if(!l.length)return toast('Nothing to export.');
+  const H=['Defect ID','Type','Severity','Status','Location','Description','Recommended action','Latitude','Longitude','Date','Time','Reported by','Photo file','Camera','Google Maps link'];
+  const q=v=>{v=String(v??'');return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+  const rows=l.map(d=>[d.id,d.type,d.sev,d.sta,d.loc,d.desc,d.act,d.lat??'',d.lng??'',d.date,d.time,d.by,d.file,d.camera,hasPos(d)?gmaps(d):''].map(q).join(','));
+  download(`defects_${stamp()}.csv`,new Blob(['﻿'+[H.join(','),...rows].join('\r\n')],{type:'text/csv'}));toast('CSV saved. It opens in Excel and can also be imported into Google My Maps.',6000)};
+$('bBak').onclick=()=>{if(!D.length)return toast('Nothing to back up.');download(`defect-plotter-backup_${stamp()}.json`,new Blob([JSON.stringify({app:'defect-plotter',v:1,defects:D})],{type:'application/json'}));toast('Backup saved, photos included.')};
+$('bRes').onclick=()=>$('fRes').click();
+$('fRes').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());const list=(j.defects||[]).filter(d=>d&&d.uid);let n=0;
+  for(const d of list){if(!D.find(x=>x.uid===d.uid)){D.push(d);await put(d);n++}}render(true);toast(`Restored ${n} defect${n===1?'':'s'}.`)}catch(err){toast('That file is not a Defect plotter backup.')}};
+
+/* ---------- start ---------- */
+(async()=>{db=await dbOpen();D=(await all())||[];D.sort((a,b)=>(a.added||0)-(b.added||0));render(true);
+  if(!db)toast('This browser is not saving data, so export or back up before closing.',7000)})();
+}
+</script>
+</body>
+</html>
